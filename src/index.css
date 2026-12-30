@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+/* Reserved responsive slot for Google AdSense (auto-collapses cleanly when no ad ID is set) */
+.ad-slot-placeholder {
+  min-height: 0;
+}
