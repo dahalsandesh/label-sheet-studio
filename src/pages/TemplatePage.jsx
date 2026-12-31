@@ -9,6 +9,28 @@ export default function TemplatePage({ template }) {
 
   useEffect(() => {
     document.title = `Free ${template.name} Barcode, QR & Address Label Generator (PDF)`;
+    const id = 'tpl-faq-jsonld';
+    let el = document.getElementById(id);
+    if (!el) {
+      el = document.createElement('script');
+      el.type = 'application/ld+json';
+      el.id = id;
+      document.head.appendChild(el);
+    }
+    el.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: [
+        { '@type': 'Question', name: `Is this ${template.shortName} generator really free?`, acceptedAnswer: { '@type': 'Answer', text: 'Yes. There are no watermarks, download limits, or account signups required.' } },
+        { '@type': 'Question', name: 'Are my SKU codes or addresses uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. Every barcode, QR code, and PDF file is built entirely inside your browser.' } },
+        { '@type': 'Question', name: 'Can I reuse a partially used sheet?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Set the Start slot number to skip stickers you have already peeled off.' } },
+        { '@type': 'Question', name: 'Which barcode format should I choose?', acceptedAnswer: { '@type': 'Answer', text: 'Use Code 128 for custom SKUs, EAN-13 for UK/EU retail, and UPC-A for US retail items.' } },
+      ],
+    });
+    return () => {
+      const node = document.getElementById(id);
+      if (node) node.remove();
+    };
   }, [template]);
 
   const related = TEMPLATES.filter((t) => t.id !== template.id).slice(0, 4);
