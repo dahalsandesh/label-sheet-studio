@@ -33,6 +33,8 @@ export default function Layout({ children }) {
           <div>© {new Date().getFullYear()} LabelSheet · Runs 100% in your browser · No signup.</div>
           <div className="flex flex-wrap gap-4 font-medium">
             <Link to="/templates" className="hover:text-slate-900">Templates</Link>
+            <a href="https://pdf.dahalsandesh.com.np" className="hover:text-slate-900">PDF Studio</a>
+            <a href="https://invoice.dahalsandesh.com.np" className="hover:text-slate-900">Invoice Studio</a>
             <Link to="/about" className="hover:text-slate-900">About</Link>
             <Link to="/privacy" className="hover:text-slate-900">Privacy</Link>
             <Link to="/terms" className="hover:text-slate-900">Terms</Link>

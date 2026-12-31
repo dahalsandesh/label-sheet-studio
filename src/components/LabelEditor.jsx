@@ -101,10 +101,10 @@ export default function LabelEditor({ template }) {
           <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">1. What are you printing?</div>
           <div className="grid grid-cols-3 gap-2 rounded-2xl bg-slate-100 p-1">
             {[
-              ['barcode', 'Barcode', Barcode],
-              ['qr', 'QR Code', QrCode],
-              ['text', 'Text / Address', Type],
-            ].map(([id, label, Icon]) => (
+              ['barcode', 'Barcode', '', Barcode],
+              ['qr', 'QR Code', '', QrCode],
+              ['text', 'Text', ' / Address', Type],
+            ].map(([id, label, fullSuffix, Icon]) => (
               <button
                 key={id}
                 type="button"
@@ -113,11 +113,12 @@ export default function LabelEditor({ template }) {
                   if (id === 'qr' && code === 'SKU-1001') setCode('https://myshop.com');
                   if (id === 'barcode' && code.startsWith('http')) setCode('SKU-1001');
                 }}
-                className={`flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-semibold transition ${
+                className={`flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl py-2.5 text-xs font-semibold transition ${
                   mode === id ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
-                <Icon size={15} /> {label}
+                <Icon size={15} className="shrink-0" />
+                <span>{label}{fullSuffix && <span className="hidden sm:inline">{fullSuffix}</span>}</span>
               </button>
             ))}
           </div>
