@@ -3,6 +3,9 @@
   "name": "label-sheet-studio",
   "compatibility_date": "2026-12-17",
   "observability": { "enabled": true },
+  "routes": [
+    { "pattern": "labels.dahalsandesh.com.np", "custom_domain": true }
+  ],
   "assets": {
     "directory": "./dist",
     "not_found_handling": "single-page-application"

@@ -3,7 +3,7 @@ import path from 'path';
 import { TEMPLATES } from '../src/data/templates.js';
 
 // Set SITE_URL env var when deploying to your real .com (e.g. https://labelsheetstudio.com)
-const SITE_URL = (process.env.SITE_URL || 'https://labelsheetstudio.com').replace(/\/+$/, '');
+const SITE_URL = (process.env.SITE_URL || 'https://labels.dahalsandesh.com.np').replace(/\/+$/, '');
 const today = new Date().toISOString().slice(0, 10);
 
 const staticPaths = ['/', '/templates', '/about', '/privacy', '/terms', '/contact'];
